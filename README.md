@@ -3,7 +3,7 @@
 Eenvoudige persoonlijke internetradio voor senioren. Speelt alleen L.O.V.E. Radio (Volendam) af.
 Het geluid gaat via Bluetooth naar de Logitech Bluetooth Audio Adapter, de versterker en de luidsprekers.
 
-Versie: 1.1.0
+Versie: 1.1.1
 
 ## Uitgangspunten
 
@@ -33,7 +33,7 @@ docs/changelog.md Wijzigingsgeschiedenis
 - Geen internet: "Geen internet - druk op START".
 - Pauze door het systeem (vergrendelscherm, wegvallen Bluetooth): de radio stopt en toont "Gestopt - druk op START".
 - BLUETOOTH: opent de iOS-keuzelijst voor de geluidsuitgang; anders een uitleg via het Bedieningspaneel.
-- Debugpaneel: houd de titel MIJN RADIO ongeveer 1 seconde ingedrukt.
+- Debugpaneel: tik 5 keer snel op de titel MIJN RADIO.
 
 ## Installeren op de iPhone
 

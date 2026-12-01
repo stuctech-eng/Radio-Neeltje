@@ -1,7 +1,7 @@
 "use strict";
 
 (function () {
-  const APP_VERSION = "1.1.0";
+  const APP_VERSION = "1.1.1";
   const STATION_NAME = "L.O.V.E. Radio";
   const STREAM_URL = "https://webstream.rtvlove.nl/live";
   const ARTWORK_URL = "icons/icon-512.png";
@@ -9,7 +9,8 @@
   const CONNECT_TIMEOUT_MS = 20000;
   const RETRY_DELAY_MS = 3000;
   const MAX_RETRIES = 3;
-  const LONG_PRESS_MS = 800;
+  const DEBUG_TAP_COUNT = 5;
+  const DEBUG_TAP_WINDOW_MS = 3000;
   const MAX_LOG_ENTRIES = 15;
 
   const STATUS_TEXT = {
@@ -395,25 +396,22 @@
     });
   }
 
-  function setupDebugLongPress() {
-    let pressTimer = null;
-    function cancel() {
-      if (pressTimer !== null) {
-        clearTimeout(pressTimer);
-        pressTimer = null;
-      }
-    }
-    elements.title.addEventListener("pointerdown", function () {
-      cancel();
-      pressTimer = setTimeout(function () {
-        pressTimer = null;
+  function setupDebugTaps() {
+    // 5 keer snel op de titel tikken opent het debugpaneel.
+    let tapTimes = [];
+    elements.title.addEventListener("click", function () {
+      const now = Date.now();
+      tapTimes = tapTimes.filter(function (t) {
+        return now - t < DEBUG_TAP_WINDOW_MS;
+      });
+      tapTimes.push(now);
+      if (tapTimes.length >= DEBUG_TAP_COUNT) {
+        tapTimes = [];
         elements.debugPanel.hidden = false;
         renderDebug();
-      }, LONG_PRESS_MS);
+        elements.debugPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
-    elements.title.addEventListener("pointerup", cancel);
-    elements.title.addEventListener("pointerleave", cancel);
-    elements.title.addEventListener("pointercancel", cancel);
     elements.debugClose.addEventListener("click", function () {
       elements.debugPanel.hidden = true;
     });
@@ -435,7 +433,7 @@
   });
 
   registerMediaSessionHandlers();
-  setupDebugLongPress();
+  setupDebugTaps();
   setState(navigator.onLine ? "idle" : "offline");
   log("Versie " + APP_VERSION + " geladen");
 })();

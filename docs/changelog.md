@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 - 2026-12-01
+
+- Debugpaneel opent nu met 5 keer snel tikken op de titel (lang indrukken werkte niet betrouwbaar op iOS).
+
 ## 1.1.0 - 2026-12-01
 
 - Scherm verticaal gecentreerd.
