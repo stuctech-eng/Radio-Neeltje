@@ -1,7 +1,7 @@
 "use strict";
 
 (function () {
-  const APP_VERSION = "1.1.1";
+  const APP_VERSION = "1.2.0";
   const STATION_NAME = "L.O.V.E. Radio";
   const STREAM_URL = "https://webstream.rtvlove.nl/live";
   const ARTWORK_URL = "icons/icon-512.png";
@@ -23,7 +23,7 @@
   };
 
   const elements = {
-    title: document.getElementById("app-title"),
+    title: document.getElementById("app-logo"),
     status: document.getElementById("status"),
     statusText: document.getElementById("status-text"),
     button: document.getElementById("play-button"),

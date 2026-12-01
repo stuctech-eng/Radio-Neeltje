@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 - 2026-12-01
+
+- Eigen Love Radio-logo groot bovenaan; titel MIJN RADIO verwijderd (blijft onzichtbaar voor VoiceOver).
+- Altijd zwarte uitvoering, ook als de iPhone in de lichte stand staat.
+- START-knop vult de ruimte tussen logo en BLUETOOTH-knop.
+- Logo ook als beginschermicoon en afbeelding op het vergrendelscherm.
+- Debugpaneel opent nu met 5 tikken op het logo.
+
 ## 1.1.1 - 2026-12-01
 
 - Debugpaneel opent nu met 5 keer snel tikken op de titel (lang indrukken werkte niet betrouwbaar op iOS).
