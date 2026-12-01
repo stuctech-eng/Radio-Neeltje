@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 - 2026-12-01
+
+- Zachter groen en blauw met dunne lichte rand om de knoppen.
+- Compactere START-knop; logo iets kleiner zodat alles op een scherm past.
+- Bluetooth-icoon in de BLUETOOTH-knop, ondertitel in normale letters.
+
 ## 1.2.0 - 2026-12-01
 
 - Eigen Love Radio-logo groot bovenaan; titel MIJN RADIO verwijderd (blijft onzichtbaar voor VoiceOver).

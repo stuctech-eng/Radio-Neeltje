@@ -3,7 +3,7 @@
 Eenvoudige persoonlijke internetradio voor senioren. Speelt alleen L.O.V.E. Radio (Volendam) af.
 Het geluid gaat via Bluetooth naar de Logitech Bluetooth Audio Adapter, de versterker en de luidsprekers.
 
-Versie: 1.2.0
+Versie: 1.3.0
 
 ## Uitgangspunten
 
@@ -68,6 +68,8 @@ docs/changelog.md Wijzigingsgeschiedenis
 Noteer bij elke fout wat het debugpaneel toont.
 
 ## Open punten
+
+- Meer zenders (later): startscherm blijft gelijk; tik op logo of knop "Andere zender" opent een lijst met grote knoppen. Geen carrousel. Geen logo's van andere zenders zonder toestemming.
 
 - Formaat van de stream `/live` bevestigen in de test.
 - Toestemming van L.O.V.E. voor gebruik van de stream in een eigen privé-app.
