@@ -1,7 +1,7 @@
 "use strict";
 
 (function () {
-  const APP_VERSION = "1.0.0";
+  const APP_VERSION = "1.1.0";
   const STATION_NAME = "L.O.V.E. Radio";
   const STREAM_URL = "https://webstream.rtvlove.nl/live";
   const ARTWORK_URL = "icons/icon-512.png";
@@ -30,10 +30,14 @@
     debugPanel: document.getElementById("debug-panel"),
     debugInfo: document.getElementById("debug-info"),
     debugLog: document.getElementById("debug-log"),
-    debugClose: document.getElementById("debug-close")
+    debugClose: document.getElementById("debug-close"),
+    outputButton: document.getElementById("output-button"),
+    outputHelp: document.getElementById("output-help"),
+    outputHelpClose: document.getElementById("output-help-close")
   };
 
   let audio = null;
+  let pickerAudio = null;
   let state = "idle";
   let wantsToPlay = false;
   let retryCount = 0;
@@ -93,6 +97,7 @@
   function createAudio() {
     const element = new Audio();
     element.preload = "none";
+    element.setAttribute("x-webkit-airplay", "allow");
     element.addEventListener("playing", onPlaying);
     element.addEventListener("waiting", onWaiting);
     element.addEventListener("pause", onPause);
@@ -294,6 +299,42 @@
     });
   }
 
+  function getPickerTarget() {
+    if (audio !== null) {
+      return audio;
+    }
+    if (pickerAudio === null) {
+      // Reserve-element zonder afspelen: alleen nodig om de
+      // iOS-keuzelijst voor de geluidsuitgang te kunnen openen.
+      pickerAudio = new Audio();
+      pickerAudio.preload = "none";
+      pickerAudio.setAttribute("x-webkit-airplay", "allow");
+      pickerAudio.src = STREAM_URL;
+    }
+    return pickerAudio;
+  }
+
+  function showOutputHelp() {
+    elements.outputHelp.hidden = false;
+    elements.outputHelp.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function onOutputButtonClick() {
+    const target = getPickerTarget();
+    if (typeof target.webkitShowPlaybackTargetPicker === "function") {
+      try {
+        target.webkitShowPlaybackTargetPicker();
+        log("Keuzelijst geluidsuitgang geopend");
+        return;
+      } catch (err) {
+        log("Keuzelijst mislukt: " + (err && err.name ? err.name : "onbekend"));
+      }
+    } else {
+      log("Keuzelijst niet beschikbaar");
+    }
+    showOutputHelp();
+  }
+
   function onButtonClick() {
     if (state === "connecting" || state === "playing") {
       stop("knop");
@@ -383,6 +424,10 @@
   });
 
   elements.button.addEventListener("click", onButtonClick);
+  elements.outputButton.addEventListener("click", onOutputButtonClick);
+  elements.outputHelpClose.addEventListener("click", function () {
+    elements.outputHelp.hidden = true;
+  });
   window.addEventListener("offline", onOffline);
   window.addEventListener("online", onOnline);
   document.addEventListener("visibilitychange", function () {

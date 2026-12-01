@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 - 2026-12-01
+
+- Scherm verticaal gecentreerd.
+- Nieuwe BLUETOOTH-knop: opent de iOS-keuzelijst voor de geluidsuitgang (AirPlay/Bluetooth).
+- Is die keuzelijst niet beschikbaar, dan verschijnt een korte uitleg via het Bedieningspaneel.
+
 ## 1.0.0 - 2026-12-01
 
 - Eerste versie: een scherm met MIJN RADIO, L.O.V.E. Radio, status en een grote START/STOP-knop.
