@@ -1,10 +1,9 @@
 "use strict";
 
 (function () {
-  const APP_VERSION = "1.3.0";
-  const STATION_NAME = "L.O.V.E. Radio";
-  const STREAM_URL = "https://webstream.rtvlove.nl/live";
-  const ARTWORK_URL = "icons/icon-512.png";
+  const APP_VERSION = "1.4.0";
+  const STATIONS = window.MIJN_RADIO_STATIONS;
+  const STORAGE_KEY = "mijnradio.station";
 
   const CONNECT_TIMEOUT_MS = 20000;
   const RETRY_DELAY_MS = 3000;
@@ -34,9 +33,15 @@
     debugClose: document.getElementById("debug-close"),
     outputButton: document.getElementById("output-button"),
     outputHelp: document.getElementById("output-help"),
-    outputHelpClose: document.getElementById("output-help-close")
+    outputHelpClose: document.getElementById("output-help-close"),
+    homeView: document.getElementById("home-view"),
+    stationsView: document.getElementById("stations-view"),
+    stationsList: document.getElementById("stations-list"),
+    stationsButton: document.getElementById("stations-button"),
+    stationsBack: document.getElementById("stations-back")
   };
 
+  let station = loadStation();
   let audio = null;
   let pickerAudio = null;
   let state = "idle";
@@ -45,6 +50,29 @@
   let retryTimer = null;
   let connectTimer = null;
   const logEntries = [];
+
+  function loadStation() {
+    try {
+      const savedId = window.localStorage.getItem(STORAGE_KEY);
+      const found = STATIONS.find(function (s) {
+        return s.id === savedId;
+      });
+      if (found) {
+        return found;
+      }
+    } catch (err) {
+      // Opslag niet beschikbaar: standaardzender gebruiken.
+    }
+    return STATIONS[0];
+  }
+
+  function saveStation() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, station.id);
+    } catch (err) {
+      // Niet erg: de keuze wordt dan alleen niet onthouden.
+    }
+  }
 
   function log(message) {
     const time = new Date().toLocaleTimeString("nl-NL");
@@ -127,7 +155,7 @@
     }
     setState("connecting");
     startConnectTimer();
-    audio.src = STREAM_URL;
+    audio.src = station.streamUrl;
     const result = audio.play();
     if (result && typeof result.catch === "function") {
       result.catch(function (err) {
@@ -267,9 +295,9 @@
     }
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: STATION_NAME,
+        title: station.name,
         artist: "Mijn Radio",
-        artwork: [{ src: ARTWORK_URL, sizes: "512x512", type: "image/png" }]
+        artwork: [{ src: station.icon, sizes: "600x600", type: "image/png" }]
       });
     } catch (err) {
       log("MediaMetadata niet beschikbaar");
@@ -310,7 +338,7 @@
       pickerAudio = new Audio();
       pickerAudio.preload = "none";
       pickerAudio.setAttribute("x-webkit-airplay", "allow");
-      pickerAudio.src = STREAM_URL;
+      pickerAudio.src = station.streamUrl;
     }
     return pickerAudio;
   }
@@ -377,7 +405,8 @@
       ["Pogingen", String(retryCount)],
       ["Online", String(navigator.onLine)],
       ["Webapp-modus", String(isStandalone())],
-      ["Stream", STREAM_URL],
+      ["Zender", station.name],
+      ["Stream", station.streamUrl],
       ["Toestel", navigator.userAgent]
     ];
     elements.debugInfo.replaceChildren();
@@ -432,6 +461,88 @@
     log(document.hidden ? "App naar achtergrond" : "App weer zichtbaar");
   });
 
+  function renderStation() {
+    elements.title.src = station.icon;
+    elements.title.alt = station.name;
+    document.title = station.name + " - Mijn Radio";
+  }
+
+  function renderStationList() {
+    elements.stationsList.replaceChildren();
+    STATIONS.forEach(function (s) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "station-row";
+      const selected = s.id === station.id;
+      if (selected) {
+        button.classList.add("is-selected");
+        button.setAttribute("aria-current", "true");
+      }
+      const img = document.createElement("img");
+      img.src = s.icon;
+      img.alt = "";
+      img.width = 72;
+      img.height = 72;
+      const name = document.createElement("span");
+      name.className = "station-name";
+      name.textContent = s.name;
+      button.append(img, name);
+      if (selected) {
+        const check = document.createElement("span");
+        check.className = "station-check";
+        check.setAttribute("aria-hidden", "true");
+        check.innerHTML = "&#10003;";
+        button.append(check);
+      }
+      button.addEventListener("click", function () {
+        chooseStation(s);
+      });
+      elements.stationsList.append(button);
+    });
+  }
+
+  function showStations() {
+    renderStationList();
+    elements.homeView.hidden = true;
+    elements.stationsView.hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  function showHome() {
+    elements.stationsView.hidden = true;
+    elements.homeView.hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  function chooseStation(next) {
+    const changed = next.id !== station.id;
+    const wasPlaying = state === "connecting" || state === "playing";
+    showHome();
+    if (!changed) {
+      return;
+    }
+    if (wantsToPlay) {
+      stop("andere zender");
+    }
+    station = next;
+    saveStation();
+    if (pickerAudio !== null) {
+      pickerAudio.src = station.streamUrl;
+    }
+    renderStation();
+    updateMediaSession();
+    log("Zender gekozen: " + station.name);
+    if (wasPlaying) {
+      // Deze tik is een gebruikersactie, dus iOS staat afspelen toe.
+      start();
+    }
+  }
+
+  elements.stationsButton.addEventListener("click", showStations);
+  elements.stationsBack.addEventListener("click", showHome);
+
+  renderStation();
+  updateMediaSession();
   registerMediaSessionHandlers();
   setupDebugTaps();
   setState(navigator.onLine ? "idle" : "offline");

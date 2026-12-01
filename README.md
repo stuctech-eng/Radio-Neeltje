@@ -3,7 +3,7 @@
 Eenvoudige persoonlijke internetradio voor senioren. Speelt alleen L.O.V.E. Radio (Volendam) af.
 Het geluid gaat via Bluetooth naar de Logitech Bluetooth Audio Adapter, de versterker en de luidsprekers.
 
-Versie: 1.3.0
+Versie: 1.4.0
 
 ## Uitgangspunten
 
@@ -20,6 +20,7 @@ Versie: 1.3.0
 ```
 index.html        Het enige scherm
 css/style.css     Opmaak (grote tekst, hoog contrast)
+js/stations.js    Zenderlijst (naam, stream, icoon)
 js/radio.js       Afspelen, status, opnieuw verbinden, vergrendelscherm, debugpaneel
 icons/            Logo (eigen ontwerp), beginschermicoon (180) en vergrendelschermafbeelding (512)
 docs/changelog.md Wijzigingsgeschiedenis
@@ -69,7 +70,8 @@ Noteer bij elke fout wat het debugpaneel toont.
 
 ## Open punten
 
-- Meer zenders (later): startscherm blijft gelijk; tik op logo of knop "Andere zender" opent een lijst met grote knoppen. Geen carrousel. Geen logo's van andere zenders zonder toestemming.
+- Streamadressen van NPO Radio 5, NPO Sterren NL en NH Radio komen uit openbare radiogidsen: bevestigen met de iPhone-test.
+- Zender toevoegen: een regel in js/stations.js plus een eigen icoon in icons/. Geen officiele logo's zonder toestemming.
 
 - Formaat van de stream `/live` bevestigen in de test.
 - Toestemming van L.O.V.E. voor gebruik van de stream in een eigen privé-app.

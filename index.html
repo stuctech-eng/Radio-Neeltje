@@ -13,10 +13,13 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main class="app">
+  <main id="home-view" class="app">
     <header class="header">
-      <h1 class="sr-only">Mijn Radio - L.O.V.E. Radio</h1>
-      <img id="app-logo" class="logo" src="icons/logo.png" alt="L.O.V.E. Radio" width="600" height="600">
+      <h1 class="sr-only">Mijn Radio</h1>
+      <img id="app-logo" class="logo" src="icons/station-love.png" alt="L.O.V.E. Radio" width="600" height="600">
+      <button id="stations-button" class="stations-button" type="button">
+        <span aria-hidden="true">&#9776;</span> Andere zender
+      </button>
     </header>
 
     <p id="status" class="status" role="status" aria-live="polite">
@@ -58,6 +61,15 @@
     </section>
   </main>
 
+  <section id="stations-view" class="app stations-view" hidden aria-labelledby="stations-title">
+    <h2 id="stations-title" class="stations-title">Kies een zender</h2>
+    <div id="stations-list" class="stations-list"></div>
+    <button id="stations-back" class="stations-back" type="button">
+      <span aria-hidden="true">&#8592;</span> Terug
+    </button>
+  </section>
+
+  <script src="js/stations.js"></script>
   <script src="js/radio.js"></script>
 </body>
 </html>

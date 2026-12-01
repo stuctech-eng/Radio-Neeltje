@@ -53,7 +53,7 @@ body {
 .logo {
   display: block;
   width: auto;
-  height: min(35vh, 21rem);
+  height: min(28vh, 18rem);
   margin: 0 auto;
   user-select: none;
   -webkit-user-select: none;
@@ -275,4 +275,102 @@ body {
   color: #ffffff;
   font-size: 1.4rem;
   font-weight: 700;
+}
+
+.app[hidden] {
+  display: none;
+}
+
+.stations-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border: 2px solid #555555;
+  border-radius: 999px;
+  background: #1f1f1f;
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.stations-button:active {
+  background: #333333;
+}
+
+.stations-view {
+  justify-content: flex-start;
+}
+
+.stations-title {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-size: clamp(1.75rem, 8vw, 2.25rem);
+  font-weight: 800;
+}
+
+.stations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.station-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 6rem;
+  padding: 0.75rem 1rem;
+  border: 3px solid #333333;
+  border-radius: 1.25rem;
+  background: #1a1a1a;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.station-row:active {
+  background: #2a2a2a;
+}
+
+.station-row.is-selected {
+  border-color: var(--start);
+}
+
+.station-row img {
+  flex: 0 0 auto;
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.station-name {
+  flex: 1 1 auto;
+  font-size: clamp(1.4rem, 6.5vw, 1.75rem);
+  font-weight: 700;
+}
+
+.station-check {
+  flex: 0 0 auto;
+  color: var(--start);
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.stations-back {
+  margin-top: auto;
+  width: 100%;
+  min-height: 4.5rem;
+  border: none;
+  border-radius: 1.25rem;
+  background: #333333;
+  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 - 2026-12-01
+
+- Vier zenders: L.O.V.E. Radio, NPO Radio 5, NPO Sterren NL en NH Radio (js/stations.js).
+- Knop "Andere zender" onder het logo opent een lijst met grote zenderknoppen; gekozen zender heeft groene rand en vinkje.
+- Keuze wordt onthouden (localStorage). Speelt de radio bij het wisselen, dan start de nieuwe zender meteen.
+- Eigen iconen voor Radio 5, Sterren NL en NH Radio in de stijl van het Love-logo; geen officiele logo's.
+- Vergrendelscherm toont naam en icoon van de gekozen zender.
+
 ## 1.3.0 - 2026-12-01
 
 - Zachter groen en blauw met dunne lichte rand om de knoppen.
