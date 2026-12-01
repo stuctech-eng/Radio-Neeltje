@@ -1,0 +1,10 @@
+# Changelog
+
+## 1.0.0 - 2026-12-01
+
+- Eerste versie: een scherm met MIJN RADIO, L.O.V.E. Radio, status en een grote START/STOP-knop.
+- Afspelen van de officiele stream met het standaard audio-element.
+- Maximaal 3 automatische pogingen bij een storing, meldingen bij geen internet of geen verbinding.
+- Titel en afbeelding op het vergrendelscherm via de Media Session API.
+- Verborgen debugpaneel (titel lang indrukken).
+- Statische site voor Vercel, zonder build-stap, database of account.

@@ -1,244 +1,43 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Code-cleaner PRO v6.7.1</title>
-    
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Code Cleaner">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
-    <script src="https://unpkg.com/prettier@3.0.0/standalone.js"></script>
-    <script src="https://unpkg.com/prettier@3.0.0/plugins/babel.js"></script>
-    <script src="https://unpkg.com/prettier@3.0.0/plugins/html.js"></script>
-    <style>
-        :root { --ios-bg: #000; --ios-card: #1c1c1e; --ios-blue: #0a84ff; --ios-green: #32d74b; --ios-purple: #bf5af2; --ios-red: #ff453a; --ios-text: #fff; --ios-gray: #3a3a3c; }
-        body { background: var(--ios-bg); color: var(--ios-text); font-family: -apple-system, sans-serif; padding: calc(env(safe-area-inset-top) + 20px) 15px 40px 15px; margin: 0; }
-        .header { text-align: center; margin-bottom: 25px; position: relative; }
-        .v-badge { display: inline-block; background: var(--ios-purple); color: white; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 20px; margin-top: 8px; text-transform: uppercase; }
-        .help-trigger { position: absolute; top: 0; right: 10px; background: var(--ios-gray); border: none; color: white; width: 30px; height: 30px; border-radius: 50%; font-weight: bold; }
-        .ios-group { background: var(--ios-card); border-radius: 14px; padding: 15px; margin-bottom: 20px; border: 0.5px solid #38383a; position: relative; }
-        label { display: block; color: #8e8e93; font-size: 11px; text-transform: uppercase; margin-bottom: 8px; font-weight: 600; }
-        .repo-controls { display: flex; gap: 8px; margin-bottom: 12px; }
-        select, input[type="text"] { flex: 1; background: #2c2c2e; border: none; border-radius: 10px; color: white; font-size: 16px; padding: 12px; outline: none; }
-        .btn-icon { width: 45px; background: #3a3a3c; border-radius: 10px; border: none; color: white; font-size: 18px; display: flex; align-items: center; justify-content: center; }
-        textarea { width: 100%; background: #000; border: 1px solid #38383a; border-radius: 10px; color: #58a6ff; font-family: monospace; padding: 12px; box-sizing: border-box; min-height: 150px; margin-bottom: 15px; outline: none; transition: height 0.3s; }
-        .idea-box { background: #2c2c2e !important; color: #ffd60a !important; min-height: 100px !important; }
-        .collapsed textarea, .collapsed .grid-4 { height: 0; min-height: 0; padding: 0; border: none; margin: 0; display: none; }
-        .btn { border: none; border-radius: 12px; padding: 14px; font-size: 15px; font-weight: 600; color: white; width: 100%; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; }
-        .btn-blue { background: var(--ios-blue); }
-        .btn-green { background: var(--ios-green); }
-        .btn-purple { background: var(--ios-purple); }
-        .btn-gray { background: var(--ios-gray); }
-        .btn-yellow { background: #ffd60a; color: #000; margin-top: 10px; }
-        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-        .status-dot { position: absolute; top: 15px; right: 15px; font-size: 12px; }
-        .collapse-toggle { position: absolute; top: 12px; left: 15px; background: none; border: none; color: var(--ios-blue); font-size: 18px; }
-        .file-header { padding-left: 25px; }
-        
-        #helpModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; padding: 40px 20px; overflow-y: auto; box-sizing: border-box; }
-        .help-content h2 { color: var(--ios-blue); }
-        .help-item { margin-bottom: 20px; border-bottom: 0.5px solid #333; padding-bottom: 10px; }
-        .help-item b { color: var(--ios-green); display: block; margin-bottom: 4px; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="Mijn Radio">
+  <meta name="format-detection" content="telephone=no">
+  <title>Mijn Radio</title>
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div id="helpModal" onclick="this.style.display='none'">
-        <div class="help-content">
-            <h2>Uitleg & Parameters</h2>
-            <div class="help-item"><b>✨ Form (Prettier)</b>Maakt je code leesbaar en verwijdert "foute" iPhone tekens.</div>
-            <div class="help-item"><b>📋 Super-Prompt</b>Kopieert je ideeën én bestandsnamen voor Claude.</div>
-            <div class="help-item"><b>🚀 Send</b>Stuurt bestand naar Working Copy.</div>
-            <div class="help-item"><b>📦 Alles verzenden</b>Zet alle bestanden door naar GitHub.</div>
-            <div class="help-item"><b>📤 Export / 📥 Import</b>Maak backups van al je werk.</div>
-            <p style="text-align:center; color: #8e8e93;">Tik om te sluiten</p>
-        </div>
-    </div>
+  <main class="app">
+    <header class="header">
+      <h1 id="app-title" class="title">MIJN RADIO</h1>
+      <p class="station">L.O.V.E. Radio</p>
+    </header>
 
-    <div class="header">
-        <button class="help-trigger" onclick="document.getElementById('helpModal').style.display='block'">?</button>
-        <h1>Code-cleaner PRO</h1>
-        <div class="v-badge">v6.7.1</div>
-    </div>
+    <p id="status" class="status" role="status" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="status-text">Klaar om te luisteren</span>
+    </p>
 
-    <div class="ios-group">
-        <label>Project / Repo</label>
-        <div class="repo-controls">
-            <select id="repoSelect" onchange="switchRepo()"></select>
-            <button class="btn-icon" onclick="deleteRepo()" style="color: var(--ios-red)">🗑️</button>
-        </div>
-        <div class="repo-controls">
-            <input id="newRepo" type="text" placeholder="Nieuwe naam...">
-            <button class="btn-icon" onclick="addRepo()" style="background: var(--ios-blue)">+</button>
-        </div>
-    </div>
+    <button id="play-button" class="play-button" type="button" data-mode="start">
+      <span class="play-icon" aria-hidden="true">&#9654;</span>
+      <span id="play-label">START</span>
+    </button>
 
-    <div class="ios-group" id="ideaSection">
-        <label>💡 Project Ideeën & Claude Context</label>
-        <textarea id="ideaBox" class="idea-box" placeholder="Typ hier je plannen..." oninput="saveIdeas()"></textarea>
-        <button class="btn btn-yellow" onclick="copySuperPrompt()">📋 Kopieer Super-Prompt voor Claude</button>
-    </div>
+    <section id="debug-panel" class="debug-panel" hidden aria-label="Debug informatie">
+      <h2>Debug</h2>
+      <dl id="debug-info"></dl>
+      <h3>Laatste meldingen</h3>
+      <ol id="debug-log"></ol>
+      <button id="debug-close" class="debug-close" type="button">Sluiten</button>
+    </section>
+  </main>
 
-    <div id="fileList"></div>
-    <button class="btn btn-green" onclick="addFile()">+ Nieuw Bestand</button>
-    <button class="btn btn-purple" onclick="sendAll()">🚀 Alles naar Working Copy</button>
-
-    <div class="ios-group" style="border: 1px dashed #3a3a3c; text-align: center;">
-        <label>Data Management</label>
-        <div style="display:flex; gap:10px;">
-            <button class="btn btn-gray" style="flex:1" onclick="exportData()">📤 Export</button>
-            <button class="btn btn-gray" style="flex:1" onclick="importData()">📥 Import</button>
-        </div>
-    </div>
-
-    <script>
-        let repos = JSON.parse(localStorage.getItem("cc_repos_list")) || ["Mijn Project"];
-        let currentRepo = localStorage.getItem("cc_repo_selected") || "Mijn Project";
-        let items = [];
-        let collapsedStates = {};
-
-        function loadItems() {
-            items = JSON.parse(localStorage.getItem(`cc_files_${currentRepo}`)) || [{ id: Date.now(), name: "index.html", content: "" }];
-            document.getElementById('ideaBox').value = localStorage.getItem(`cc_ideas_${currentRepo}`) || "";
-            render();
-        }
-
-        function switchRepo() {
-            currentRepo = document.getElementById('repoSelect').value;
-            localStorage.setItem("cc_repo_selected", currentRepo);
-            loadItems();
-        }
-
-        function saveIdeas() { localStorage.setItem(`cc_ideas_${currentRepo}`, document.getElementById('ideaBox').value); }
-
-        function copySuperPrompt() {
-            const ideas = document.getElementById('ideaBox').value;
-            const fileNames = items.map(i => i.name || "Naamloos").join(", ");
-            const prompt = `PROJECT: ${currentRepo}\n\nCONTEXT:\n${ideas}\n\nBESTANDEN:\n${fileNames}\n\nHelp me met de volgende stap.`;
-            navigator.clipboard.writeText(prompt).then(() => alert("✅ Super-Prompt gekopieerd!"));
-        }
-
-        function addRepo() {
-            const val = document.getElementById('newRepo').value.trim();
-            if(val && !repos.includes(val)) {
-                repos.push(val); currentRepo = val;
-                saveRepos(); renderRepos(); loadItems();
-                document.getElementById('newRepo').value = "";
-            }
-        }
-
-        function deleteRepo() {
-            if(confirm(`"${currentRepo}" wissen?`)) {
-                localStorage.removeItem(`cc_files_${currentRepo}`);
-                localStorage.removeItem(`cc_ideas_${currentRepo}`);
-                repos = repos.filter(r => r !== currentRepo);
-                if(repos.length === 0) repos = ["Mijn Project"];
-                currentRepo = repos[0];
-                saveRepos(); renderRepos(); loadItems();
-            }
-        }
-
-        function saveRepos() { localStorage.setItem("cc_repos_list", JSON.stringify(repos)); localStorage.setItem("cc_repo_selected", currentRepo); }
-        
-        function renderRepos() {
-            const sel = document.getElementById('repoSelect');
-            sel.innerHTML = '';
-            repos.forEach(r => {
-                const opt = document.createElement('option');
-                opt.value = r; opt.textContent = r;
-                if(r === currentRepo) opt.selected = true;
-                sel.appendChild(opt);
-            });
-        }
-
-        function saveFiles() { localStorage.setItem(`cc_files_${currentRepo}`, JSON.stringify(items)); }
-        function toggleCollapse(id) { collapsedStates[id] = !collapsedStates[id]; render(); }
-
-        function addFile() { items.push({ id: Date.now(), name: "", content: "" }); saveFiles(); render(); }
-        
-        function updateItem(id, key, val) { 
-            const item = items.find(x => x.id === id); 
-            if(item) { 
-                item[key] = val.replace(/[\u201C\u201D]/g, '"').replace(/[\u2018\u2019]/g, "'"); 
-                saveFiles(); 
-            } 
-        }
-
-        async function formatItem(id) {
-            const item = items.find(x => x.id === id);
-            if(!item || !item.content.trim()) return;
-            try {
-                const isHTML = item.name.endsWith('.html') || item.content.includes('<html');
-                item.content = await prettier.format(item.content, { parser: isHTML ? 'html' : 'babel', plugins: prettierPlugins, singleQuote: true });
-                saveFiles(); render();
-            } catch (err) { alert("Codefout!"); }
-        }
-
-        function render() {
-            const container = document.getElementById("fileList");
-            container.innerHTML = "";
-            items.forEach(item => {
-                const isCollapsed = collapsedStates[item.id];
-                const div = document.createElement('div');
-                div.className = `ios-group ${isCollapsed ? 'collapsed' : ''}`;
-                div.innerHTML = `
-                    <button class="collapse-toggle" onclick="toggleCollapse(${item.id})">${isCollapsed ? '▶' : '▼'}</button>
-                    <div class="status-dot">${item.content.length > 0 ? '🔵' : '⚪'}</div>
-                    <div class="file-header"><input type="text" value="${item.name}" oninput="updateItem(${item.id}, 'name', this.value)" placeholder="Bestandsnaam..."></div>
-                    <textarea oninput="updateItem(${item.id}, 'content', this.value)">${item.content}</textarea>
-                    <div class="grid-4">
-                        <button class="btn-icon" onclick="formatItem(${item.id})">✨</button>
-                        <button class="btn-icon" onclick="navigator.clipboard.writeText('${item.content.replace(/'/g, "\\'")}').then(() => alert('📋'))">📋</button>
-                        <button class="btn-icon" onclick="removeItem(${item.id})" style="color:var(--ios-red)">🗑️</button>
-                        <button class="btn-icon" onclick="sendItem(${item.id})" style="background:var(--ios-purple)">🚀</button>
-                    </div>
-                `;
-                container.appendChild(div);
-            });
-        }
-
-        function removeItem(id) { if(confirm("Wissen?")) { items = items.filter(x => x.id !== id); saveFiles(); render(); } }
-
-        function sendItem(id) {
-            const item = items.find(x => x.id === id);
-            window.location.href = `working-copy://x-callback-url/write?repo=${encodeURIComponent(currentRepo)}&path=${encodeURIComponent(item.name)}&text=${encodeURIComponent(item.content)}`;
-        }
-
-        function sendAll() {
-            let i = 0;
-            const next = () => { if (i < items.length) { sendItem(items[i].id); i++; setTimeout(next, 1500); } }
-            next();
-        }
-
-        function exportData() {
-            const data = { repos: repos, files: {}, ideas: {} };
-            repos.forEach(r => { 
-                data.files[r] = localStorage.getItem(`cc_files_${r}`); 
-                data.ideas[r] = localStorage.getItem(`cc_ideas_${r}`);
-            });
-            const blob = new Blob([JSON.stringify(data)], {type: 'application/json'});
-            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'code_cleaner_v671.json'; a.click();
-        }
-
-        function importData() {
-            const input = document.createElement('input'); input.type = 'file';
-            input.onchange = e => {
-                const reader = new FileReader();
-                reader.onload = ev => {
-                    const data = JSON.parse(ev.target.result);
-                    localStorage.setItem("cc_repos_list", JSON.stringify(data.repos));
-                    Object.keys(data.files).forEach(k => localStorage.setItem(`cc_files_${k}`, data.files[k]));
-                    if(data.ideas) Object.keys(data.ideas).forEach(k => localStorage.setItem(`cc_ideas_${k}`, data.ideas[k]));
-                    location.reload();
-                };
-                reader.readAsText(e.target.files[0]);
-            };
-            input.click();
-        }
-
-        window.onload = () => { renderRepos(); loadItems(); };
-    </script>
+  <script src="js/radio.js"></script>
 </body>
 </html>
